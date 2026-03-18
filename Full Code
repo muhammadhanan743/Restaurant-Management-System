@@ -1,0 +1,124 @@
+#include<iostream>
+#include<fstream>
+using namespace std;
+
+// Function to display menu
+void menu() {
+    cout << "\n------ MENU ------\n";
+    cout << "1. Burger  - 500\n";
+    cout << "2. Pizza   - 800\n";
+    cout << "3. Drink   - 200\n";
+    cout << "4. Exit\n";
+}
+
+// Function to place order
+void placeOrder() {
+    int choice, qty;
+    int total = 0;
+
+    ofstream file("orders.txt", ios::app);
+
+    do {
+        menu();
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        if (choice >= 1 && choice <= 3) {
+            cout << "Enter quantity: ";
+            cin >> qty;
+        }
+
+        switch (choice) {
+            case 1:
+                total += qty * 500;
+                file << "Burger x " << qty << endl;
+                break;
+
+            case 2:
+                total += qty * 800;
+                file << "Pizza x " << qty << endl;
+                break;
+
+            case 3:
+                total += qty * 200;
+                file << "Drink x " << qty << endl;
+                break;
+
+            case 4:
+                cout << "Order finished\n";
+                break;
+
+            default:
+                cout << "Invalid choice\n";
+        }
+
+    } while (choice != 4);
+
+    file << "Total Bill: " << total << "\n\n";
+    file.close();
+
+    cout << "\nYour Total Bill: " << total << endl;
+}
+
+// Function to view orders (Admin)
+void viewOrders() {
+    ifstream file("orders.txt");
+    char ch;
+
+    cout << "\n------ ALL ORDERS ------\n";
+
+    while (file.get(ch)) {
+        cout << ch;
+    }
+
+    file.close();
+}
+
+// Simple login system
+void login() {
+    char username[20];
+    char password[20];
+
+    cout << "\n------ LOGIN ------\n";
+    cout << "Enter Username: ";
+    cin >> username;
+    cout << "Enter Password: ";
+    cin >> password;
+
+    // Simple check (no string used)
+    if (username[0] == 'a' && password[0] == '1') {
+        cout << "Admin Login Successful\n";
+        viewOrders();
+    } else {
+        cout << "User Login Successful\n";
+        placeOrder();
+    }
+}
+
+int main() {
+    int option;
+
+    do {
+        cout << "\n====== RESTAURANT SYSTEM ======\n";
+        cout << "1. Login\n";
+        cout << "2. Exit\n";
+        cout << "Enter choice: ";
+        cin >> option;
+
+        switch (option) {
+            case 1:
+                login();
+                break;
+
+            case 2:
+                cout << "Exiting...\n";
+                break;
+
+            default:
+                cout << "Invalid option\n";
+        }
+
+    } while (option != 2);
+
+    return 0;
+}
